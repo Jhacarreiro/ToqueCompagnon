@@ -418,7 +418,7 @@
   "Appareil photo indisponible. Saisissez le code à 6 chiffres affiché sur le robot.": "Câmara indisponível. Introduza o código de 6 algarismos que aparece no robot.",
   "Code refusé. Vérifiez les 6 chiffres affichés sur le robot.": "Código recusado. Verifique os 6 algarismos no ecrã do robot.",
   "Ce code a expiré. Sur le robot, touchez « Nouveau code », puis recommencez.": "Este código expirou. Toque em «Novo código» no robot e volte a tentar.",
-  "Trop d'essais : ce code ne marche plus. Sur le robot, touchez « Nouveau code ».": "Demasiadas tentativas. Peça um «Novo código» no robot.",
+  "Trop d'essais : ce code ne marche plus. Sur le robot, touchez « Nouveau code ».": "Demasiadas tentativas. Este código deixou de funcionar. Toque em «Novo código» no robot.",
   "Aucun robot trouvé sur ce Wi-Fi. Vérifiez que le téléphone est sur le Wi-Fi de la maison et que l'appairage est ouvert sur le robot.": "Nenhum robot encontrado neste Wi-Fi. Verifique se o telemóvel está no Wi-Fi de casa e se o emparelhamento está aberto no robot.",
   "Ce QR code n'est pas celui de Toque. Scannez celui qui s'affiche sur le robot.": "Código QR incompatível com o Toque. Leia o código que aparece no robot.",
   "Le robot ne répond pas. Vérifiez que le téléphone est sur le même Wi-Fi que le robot.": "O robot não responde. Verifique se o telemóvel está no mesmo Wi-Fi.",
