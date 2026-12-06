@@ -107,6 +107,19 @@ class ScreenshotTest {
         Shot("ReposReprendre", Route.REPOS) { s, _ ->
             s.repos.render(Samples.repos().copy(scaleG = null, suspended = SuspendedRecipe("Velouté de potimarron", 4, 6)))
         },
+        // Connect en extinction totale (Toque 0.14.0) : « Base en veille », mesures inconnues, rien ne démarre.
+        Shot("ReposVeille", Route.REPOS) { s, _ ->
+            s.repos.render(Samples.repos().copy(bowlC = null, scaleG = null, standby = true, canStartManual = false,
+                startManualReason = "Base en veille : touchez l'écran du robot pour la réveiller"))
+        },
+        // Vapeur en préchauffage (Toque 0.14.0) : le temps ne décompte pas encore, « Passer le préchauffage ».
+        Shot("ProgrammePrechauffage", Route.PROGRAMME) { s, _ ->
+            s.programme.render(Samples.programme().copy(name = "Vapeur", bowlC = 78, remainingMs = 1_200_000, totalMs = 1_200_000,
+                tags = listOf("Vapeur"), preheating = true, canSkipPreheat = true))
+        },
+        Shot("MainPrechauffage", Route.MAIN) { s, _ ->
+            s.main.render(Samples.main().copy(action = "Vapeur", remainingMs = 900_000, totalMs = 900_000, preheating = true, canSkipPreheat = true))
+        },
         Shot("Attente", Route.ATTENTE),
         Shot("Fin", Route.FIN),
         // Titres longs : points de suspension, rien ne déborde.

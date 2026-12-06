@@ -175,6 +175,7 @@ class LiveController(
     override fun tare() = send(Pending.TARE) { link.tare(it) }
     override fun clearEnded() = send(Pending.CLEAR) { link.clear(it) }
     override fun stopRecipe() = send(Pending.STOP_RECIPE) { link.stopRecipe(it) }
+    override fun skipPreheat() = send(Pending.SKIP_PREHEAT) { link.skipPreheat(it) }
     override fun retry() = link.wake()
     override fun addMinute() = adjust(AdjustRequest(addMs = 60_000L))
     override fun adjustTime(deltaSeconds: Int) = adjust(AdjustRequest(addMs = deltaSeconds * 1_000L))

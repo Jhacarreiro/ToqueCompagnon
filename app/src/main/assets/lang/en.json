@@ -854,5 +854,12 @@
   "Recette à reprendre": "Recipe to resume",
   "Étape %d sur %d : reprenez-la sur l'accueil du robot.": "Step %d of %d: resume it from the robot's home screen.",
   "Reprenez-la sur l'accueil du robot.": "Resume it from the robot's home screen.",
-  "Base en veille : touchez l'écran du robot pour la réveiller": "Base in standby: touch the robot's screen to wake it"
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Base in standby: touch the robot's screen to wake it",
+  "Le robot est occupé ou une recette attend déjà": "The robot is busy or a recipe is already waiting",
+  "Passer le préchauffage": "Skip preheat",
+  "Pas de préchauffage en cours": "No preheat in progress",
+  "Le robot ne peut pas passer le préchauffage": "The robot cannot skip the preheat",
+  "préchauffage en cours": "preheating",
+  "Base en veille": "Standby",
+  "touchez l'écran du robot": "touch the robot's screen"
 }

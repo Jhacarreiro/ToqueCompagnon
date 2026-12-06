@@ -521,6 +521,9 @@ class RobotLink(
     fun tare(done: (CommandOutcome) -> Unit) = command(done) { it.tare() }
     /** « OK » : ferme le programme terminé ou arrêté affiché sur le robot. */
     fun clear(done: (CommandOutcome) -> Unit) = command(done) { it.clear() }
+
+    /** « Passer le préchauffage » de la vapeur (state.can.skipPreheat, robot 0.14.0 ou plus). */
+    fun skipPreheat(done: (CommandOutcome) -> Unit) = command(done) { it.skipPreheat() }
     fun adjust(req: AdjustRequest, done: (CommandOutcome) -> Unit) = command(done) { it.adjust(req) }
     fun start(req: StartRequest, done: (CommandOutcome) -> Unit) = command(done) { it.start(req) }
     fun sendRecipe(id: String, done: (CommandOutcome) -> Unit) = command(done) { it.sendRecipe(id) }

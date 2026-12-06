@@ -854,5 +854,12 @@
   "Recette à reprendre": "Przepis do wznowienia",
   "Étape %d sur %d : reprenez-la sur l'accueil du robot.": "Krok %d z %d: wznów go na ekranie głównym robota.",
   "Reprenez-la sur l'accueil du robot.": "Wznów go na ekranie głównym robota.",
-  "Base en veille : touchez l'écran du robot pour la réveiller": "Podstawa uśpiona: dotknij ekranu robota, aby ją obudzić"
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Podstawa uśpiona: dotknij ekranu robota, aby ją obudzić",
+  "Le robot est occupé ou une recette attend déjà": "Robot jest zajęty albo przepis już czeka",
+  "Passer le préchauffage": "Pomiń podgrzewanie",
+  "Pas de préchauffage en cours": "Brak trwającego podgrzewania",
+  "Le robot ne peut pas passer le préchauffage": "Robot nie może pominąć podgrzewania",
+  "préchauffage en cours": "trwa podgrzewanie",
+  "Base en veille": "Uśpiony",
+  "touchez l'écran du robot": "dotknij ekranu robota"
 }

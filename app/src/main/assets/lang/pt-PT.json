@@ -854,5 +854,12 @@
   "Recette à reprendre": "Receita por retomar",
   "Étape %d sur %d : reprenez-la sur l'accueil du robot.": "Passo %d de %d: retome-a no ecrã inicial do robot.",
   "Reprenez-la sur l'accueil du robot.": "Retome-a no ecrã inicial do robot.",
-  "Base en veille : touchez l'écran du robot pour la réveiller": "Base em suspensão: toque no ecrã do robot para a reativar"
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Base em suspensão: toque no ecrã do robot para a reativar",
+  "Base en veille": "Base em suspensão",
+  "Le robot est occupé ou une recette attend déjà": "O robot está ocupado ou já tem uma receita em espera",
+  "Le robot ne peut pas passer le préchauffage": "O robot não pode ignorar o pré-aquecimento",
+  "Pas de préchauffage en cours": "Não há pré-aquecimento em curso",
+  "Passer le préchauffage": "Ignorar o pré-aquecimento",
+  "préchauffage en cours": "pré-aquecimento em curso",
+  "touchez l'écran du robot": "toque no ecrã do robot"
 }

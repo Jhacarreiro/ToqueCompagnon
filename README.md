@@ -28,9 +28,11 @@ anything.
   cooking, pause, lid open, temperature reached. They arrive **even with the app closed** during a
   cook, then the app stops by itself.
 - A guided recipe left unfinished is shown at rest: resume it from the robot's home screen.
+- A Connect in **deep sleep** shows as such ("Standby"): nothing starts until the robot's screen is touched.
 
 ### Control, within limits
 - Pause, stop, resume, tare the scale.
+- **Skip the preheat** of a steaming on the Connect (the time then starts right away).
 - Adjust time, temperature, speed and direction while cooking.
 - Stop a guided recipe (with confirmation).
 - Start manual cooking only with the lid closed and the bowl in place. The robot can forbid it in its
@@ -85,7 +87,8 @@ The phone does not replace the robot, it complements it.
 
 - An **Android 8** or newer phone or tablet.
 - A Monsieur Cuisine **Connect** or **Smart** (in testing) robot running [Toque](https://github.com/Wuki60/MrCuisineVibeConnect) 0.10.0 or newer
-  (Toque 0.13.0 for everything above: renaming the phone, Mealie, read-only phones).
+  (Toque 0.13.0 for renaming the phone, Mealie and read-only phones; Toque 0.14.0 for the steaming
+  preheat and deep sleep).
   On the Smart, the app also shows its programs (Mixer, Sous-vide, Slow cook…).
 - The phone and the robot on the **same Wi-Fi network**. The app finds the robot by itself, even when
   its address changes (the robot announces itself on the Wi-Fi, and the phone also searches its network).
