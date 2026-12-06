@@ -5,6 +5,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import app.toque.companion.ui.Dot
 import app.toque.companion.ui.Icon
 import app.toque.companion.ui.IconBadge
@@ -34,6 +35,8 @@ data class ReposState(
     val startManualReason: String = "",
     /** Recette guidée quittée sans être finie, que le robot propose de reprendre sur son accueil, ou null. */
     val suspended: SuspendedRecipe? = null,
+    /** Extinction totale du Connect (machine.standby) : la base dort, rien ne démarre avant un appui sur le robot. */
+    val standby: Boolean = false,
 )
 
 /** Recette à reprendre sur le robot : son titre et l'étape où elle s'est arrêtée (comptée depuis 1). */
@@ -56,6 +59,9 @@ class ReposScreen(c: Context, private val actions: LiveActions, private val nav:
     private val suspendedRow = Ui.horizontal(c)
     private val suspendedName = Ui.ellipsize(Ui.text(c, "", 15f, Ui.TEXT, Ui.MEDIUM))
     private val suspendedDetail = Ui.ellipsize(Ui.text(c, "", 13f, Ui.TEXT2), 3)
+    private lateinit var readyDot: Dot
+    private lateinit var readyText: TextView
+    private lateinit var readySub: TextView
 
     override fun build(): View {
         page = LivePage(c)
@@ -69,10 +75,13 @@ class ReposScreen(c: Context, private val actions: LiveActions, private val nav:
         // au besoin (« Base prête », « Base lista » sont plus longs que « Ready »), la pastille à sa gauche.
         Ui.pad(center, RING_INSET, 0, RING_INSET, 0)
         val ready = Ui.horizontal(c, Gravity.CENTER)
-        ready.addView(Dot(c, Ui.OK), LinearLayout.LayoutParams(Ui.dp(10), Ui.dp(10)).apply { rightMargin = Ui.dp(8) })
-        ready.addView(Ui.fitText(c, tr("Base prête"), 40f, Ui.TEXT, Ui.LIGHT, minScale = 0.5f), Ui.lp(Ui.WRAP, Ui.WRAP))
+        readyDot = Dot(c, Ui.OK)
+        ready.addView(readyDot, LinearLayout.LayoutParams(Ui.dp(10), Ui.dp(10)).apply { rightMargin = Ui.dp(8) })
+        readyText = Ui.fitText(c, tr("Base prête"), 40f, Ui.TEXT, Ui.LIGHT, minScale = 0.5f)
+        ready.addView(readyText, Ui.lp(Ui.WRAP, Ui.WRAP))
         center.addView(ready, Ui.lp(Ui.WRAP, Ui.WRAP))
-        center.addView(Ui.text(c, tr("rien en cours"), 13f, Ui.TEXT2), Ui.lp(Ui.WRAP, Ui.WRAP, t = 4))
+        readySub = Ui.text(c, tr("rien en cours"), 13f, Ui.TEXT2).apply { gravity = Gravity.CENTER }
+        center.addView(readySub, Ui.lp(Ui.WRAP, Ui.WRAP, t = 4))
         ringBox.addView(center, Ui.flp())
         card.addView(ringBox, LinearLayout.LayoutParams(Ui.dp(RING), Ui.dp(RING)))
         card.addView(Ui.text(c, tr("Lancez une cuisson manuelle d'ici, ou une recette ou un programme sur le robot : vous suivrez tout ici."),
@@ -117,6 +126,10 @@ class ReposScreen(c: Context, private val actions: LiveActions, private val nav:
     override fun bind(s: ReposState, old: ReposState?) {
         page.header?.set(s.link)
         tiles.set(s.bowlC, s.scaleG, s.lidClosed, s.bowlInPlace)
+        // Extinction totale : pas « Base prête », la base dort jusqu'à un appui sur l'écran du robot.
+        readyDot.color = if (s.standby) Ui.TEXT2 else Ui.OK
+        Ui.set(readyText, if (s.standby) tr("Base en veille") else tr("Base prête"))
+        Ui.set(readySub, if (s.standby) tr("touchez l'écran du robot") else tr("rien en cours"))
         Ui.setButtonEnabled(manual, s.canStartManual)
         Ui.show(manualReason, !s.canStartManual && s.startManualReason.isNotEmpty())
         Ui.set(manualReason, s.startManualReason)

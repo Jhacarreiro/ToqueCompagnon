@@ -53,7 +53,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /** Commandes qui peuvent attendre la réponse du robot (bouton grisé en attendant). */
-enum class Pending { PAUSE, RESUME, STOP, ADJUST, TARE, WITHDRAW, START, CLEAR, STOP_RECIPE }
+enum class Pending { PAUSE, RESUME, STOP, ADJUST, TARE, WITHDRAW, START, CLEAR, STOP_RECIPE, SKIP_PREHEAT }
 
 /** Ce que le présentateur reçoit : la liaison, le dernier état et son âge, les commandes en cours. */
 data class LiveInput(
@@ -149,7 +149,8 @@ object LivePresenter {
         val start = startPermission(s)
         return LiveView(Route.REPOS, ReposState(link, bowlC(m), scaleG(m), !m.lidOpen, bowlInPlace(s), s.last?.let { last(ctx, it) },
             canStartManual = start.allowed && Pending.START !in i.pending, startManualReason = start.reason,
-            suspended = s.suspendedSession?.let { SuspendedRecipe(it.title, it.current + 1, it.stepCount) }))
+            suspended = s.suspendedSession?.let { SuspendedRecipe(it.title, it.current + 1, it.stepCount) },
+            standby = m.standby))
     }
 
     /** Lancement d'une cuisson manuelle : la permission du robot ; un robot plus ancien ne la connaît pas. */
@@ -299,6 +300,8 @@ object LivePresenter {
             canStop = ctx.can(Pending.STOP, s.can.stop.allowed),
             canStopRecipe = ctx.can(Pending.STOP_RECIPE, s.can.stopRecipe.allowed),
             stopRecipeOffered = s.can.stopRecipe.allowed || Pending.STOP_RECIPE in ctx.i.pending,
+            preheating = job.preheating,
+            canSkipPreheat = job.preheating && ctx.can(Pending.SKIP_PREHEAT, s.can.skipPreheat.allowed),
         )
     }
 
@@ -531,6 +534,8 @@ object LivePresenter {
             programs = robotPrograms(kind, isSmart(s)),
             canPause = ctx.can(Pending.PAUSE, s.can.pause.allowed),
             canStop = ctx.can(Pending.STOP, s.can.stop.allowed),
+            preheating = job.preheating,
+            canSkipPreheat = job.preheating && ctx.can(Pending.SKIP_PREHEAT, s.can.skipPreheat.allowed),
         )
     }
 

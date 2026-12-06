@@ -11,6 +11,9 @@ interface LiveActions {
     fun resume() {}
     fun stop() {}
 
+    /** Vapeur en préchauffage (robot 0.14.0 ou plus) : le temps de cuisson part tout de suite. Le robot décide. */
+    fun skipPreheat() {}
+
     /** Recette guidée : prolonge l'étape de cuisson en cours d'une minute. */
     fun addMinute() {}
 

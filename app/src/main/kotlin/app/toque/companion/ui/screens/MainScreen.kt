@@ -54,6 +54,10 @@ data class MainState(
     /** « Arrêter la recette » proposé (robot qui le sait faire) ; [canStopRecipe] : utilisable maintenant. */
     val stopRecipeOffered: Boolean = false,
     val canStopRecipe: Boolean = false,
+    /** Vapeur en préchauffage (robot 0.14.0 ou plus) : le temps ne décompte pas encore. */
+    val preheating: Boolean = false,
+    /** « Passer le préchauffage » permis maintenant (state.can.skipPreheat). */
+    val canSkipPreheat: Boolean = false,
 )
 
 class MainScreen(c: Context, private val actions: LiveActions, private val nav: Navigator) : Screen<MainState>(c) {
@@ -73,6 +77,7 @@ class MainScreen(c: Context, private val actions: LiveActions, private val nav: 
     private val nextText = Ui.text(c, "", 14f, Ui.TEXT2, lineHeight = 19f)
     private val nextDivider = Ui.divider(c)
     private lateinit var addMinute: Ui.Button
+    private lateinit var skipPreheat: Ui.Button
     private lateinit var pause: Ui.Button
     private lateinit var stop: Ui.Button
     private val stopRecipe = StopRecipe(c) { actions.stopRecipe() }
@@ -98,6 +103,8 @@ class MainScreen(c: Context, private val actions: LiveActions, private val nav: 
         row.addView(action, Ui.lp(Ui.WRAP, Ui.WRAP, r = 10))
         row.addView(settings, Ui.lp(Ui.WRAP, Ui.WRAP))
         card.addView(row, Ui.lp(t = 12))
+        skipPreheat = Ui.button(c, tr("Passer le préchauffage"), Ui.Style.OUTLINE, textSize = 15f) { actions.skipPreheat() }
+        card.addView(skipPreheat, Ui.lp(Ui.MATCH, Ui.WRAP, t = 12))
         page.body.addView(card, Ui.lp(l = 20, t = 14, r = 20))
 
         page.body.addView(tileRow(c, temp, speed, lid), Ui.lp(l = 20, t = 12, r = 20))
@@ -136,9 +143,11 @@ class MainScreen(c: Context, private val actions: LiveActions, private val nav: 
         page.header?.set(s.link)
         header.set(s.recipe, s.stepIndex, s.stepCount, paused = false)
         Ui.set(time, Ui.clock(s.remainingMs))
-        Ui.set(timeSub, tr("restant sur %s", Fmt.duration((s.totalMs / 1000).toInt())))
+        Ui.set(timeSub, if (s.preheating) tr("préchauffage en cours") else tr("restant sur %s", Fmt.duration((s.totalMs / 1000).toInt())))
         ring.progress = if (s.totalMs > 0) 1f - s.remainingMs.toFloat() / s.totalMs else 0f
         ring.color = Ui.ACCENT
+        Ui.show(skipPreheat, s.preheating)
+        Ui.setButtonEnabled(skipPreheat, s.canSkipPreheat)
         Ui.set(action, s.action)
         Ui.show(action, s.action.isNotEmpty())
         Ui.set(settings.label, s.settings)

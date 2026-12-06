@@ -78,6 +78,10 @@ data class ProgrammeState(
     val programs: List<ProgramItem>,
     val canPause: Boolean = true,
     val canStop: Boolean = true,
+    /** Vapeur en préchauffage (robot 0.14.0 ou plus) : le temps ne décompte pas encore. */
+    val preheating: Boolean = false,
+    /** « Passer le préchauffage » permis maintenant (state.can.skipPreheat). */
+    val canSkipPreheat: Boolean = false,
 )
 
 data class ProgramItem(val kind: ProgramKind, val name: String, val detail: String, val running: Boolean = false)
@@ -97,6 +101,7 @@ class ProgrammeScreen(c: Context, private val actions: LiveActions, private val 
     private val rows = ArrayList<Row>()
     private lateinit var pause: Ui.Button
     private lateinit var stop: Ui.Button
+    private lateinit var skipPreheat: Ui.Button
 
     override fun build(): View {
         page = LivePage(c)
@@ -127,6 +132,8 @@ class ProgrammeScreen(c: Context, private val actions: LiveActions, private val 
         foot.addView(tags, Ui.lp(Ui.WRAP, Ui.WRAP))
         foot.addView(hint, Ui.lp(0, Ui.WRAP, 1f))
         card.addView(foot, Ui.lp(t = 14))
+        skipPreheat = Ui.button(c, tr("Passer le préchauffage"), Ui.Style.OUTLINE, textSize = 15f) { actions.skipPreheat() }
+        card.addView(skipPreheat, Ui.lp(Ui.MATCH, Ui.WRAP, t = 12))
         page.body.addView(card, Ui.lp(l = 20, t = 12, r = 20))
 
         page.body.addView(Ui.overline(c, tr("Les programmes du robot")), Ui.lp(l = 20, t = 20, r = 20))
@@ -152,7 +159,9 @@ class ProgrammeScreen(c: Context, private val actions: LiveActions, private val 
         ring.progress = if (s.totalMs > 0) 1f - s.remainingMs.toFloat() / s.totalMs else 0f
         Ui.set(name, s.name)
         Ui.set(time, Ui.clock(s.remainingMs))
-        Ui.set(timeSub, tr("restant sur %s", Fmt.duration((s.totalMs / 1000).toInt())))
+        Ui.set(timeSub, if (s.preheating) tr("préchauffage en cours") else tr("restant sur %s", Fmt.duration((s.totalMs / 1000).toInt())))
+        Ui.show(skipPreheat, s.preheating)
+        Ui.setButtonEnabled(skipPreheat, s.canSkipPreheat)
         if (s.tags != old?.tags) {
             tags.removeAllViews()
             s.tags.forEachIndexed { i, t ->

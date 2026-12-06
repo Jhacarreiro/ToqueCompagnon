@@ -854,5 +854,12 @@
   "Recette à reprendre": "Rezept zum Fortsetzen",
   "Étape %d sur %d : reprenez-la sur l'accueil du robot.": "Schritt %d von %d: Setzen Sie es auf dem Startbildschirm des Roboters fort.",
   "Reprenez-la sur l'accueil du robot.": "Setzen Sie es auf dem Startbildschirm des Roboters fort.",
-  "Base en veille : touchez l'écran du robot pour la réveiller": "Sockel im Standby: Berühren Sie den Bildschirm des Roboters, um ihn zu wecken"
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Sockel im Standby: Berühren Sie den Bildschirm des Roboters, um ihn zu wecken",
+  "Le robot est occupé ou une recette attend déjà": "Der Roboter ist beschäftigt oder ein Rezept wartet bereits",
+  "Passer le préchauffage": "Vorheizen überspringen",
+  "Pas de préchauffage en cours": "Kein Vorheizen im Gange",
+  "Le robot ne peut pas passer le préchauffage": "Der Roboter kann das Vorheizen nicht überspringen",
+  "préchauffage en cours": "Vorheizen läuft",
+  "Base en veille": "Standby",
+  "touchez l'écran du robot": "Berühren Sie den Bildschirm des Roboters"
 }

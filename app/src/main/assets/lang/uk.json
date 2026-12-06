@@ -854,5 +854,12 @@
   "Recette à reprendre": "Рецепт, який можна продовжити",
   "Étape %d sur %d : reprenez-la sur l'accueil du robot.": "Крок %d з %d: продовжте його на головному екрані робота.",
   "Reprenez-la sur l'accueil du robot.": "Продовжте його на головному екрані робота.",
-  "Base en veille : touchez l'écran du robot pour la réveiller": "База в режимі сну: торкніться екрана робота, щоб її розбудити"
+  "Base en veille : touchez l'écran du robot pour la réveiller": "База в режимі сну: торкніться екрана робота, щоб її розбудити",
+  "Le robot est occupé ou une recette attend déjà": "Робот зайнятий або рецепт уже чекає",
+  "Passer le préchauffage": "Пропустити нагрівання",
+  "Pas de préchauffage en cours": "Попереднє нагрівання не триває",
+  "Le robot ne peut pas passer le préchauffage": "Робот не може пропустити попереднє нагрівання",
+  "préchauffage en cours": "триває нагрівання",
+  "Base en veille": "Режим сну",
+  "touchez l'écran du robot": "торкніться екрана робота"
 }

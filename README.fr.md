@@ -29,9 +29,12 @@ par-dessus l'ancienne, sans rien perdre.
   la cuisson, pause, couvercle ouvert, température atteinte. Elles arrivent **même appli fermée**
   pendant une cuisson, puis l'appli s'arrête toute seule.
 - Une recette guidée quittée sans être finie s'affiche au repos : on la reprend sur l'accueil du robot.
+- Un Connect en **extinction totale** s'affiche comme tel (« Base en veille ») : rien ne démarre avant un
+  appui sur l'écran du robot.
 
 ### Piloter, dans des limites
 - Pause, arrêt, reprise, tare de la balance.
+- **Passer le préchauffage** d'une cuisson vapeur sur le Connect (le temps démarre alors tout de suite).
 - Ajuster la durée, la température, la vitesse et le sens pendant la cuisson.
 - Arrêter une recette guidée (avec confirmation).
 - Lancer une cuisson manuelle seulement si le couvercle est fermé et le bol en place. Le robot peut
@@ -87,7 +90,8 @@ Le téléphone ne remplace pas le robot, il le complète.
 
 - Un téléphone ou une tablette **Android 8** ou plus récent.
 - Un robot Monsieur Cuisine **Connect** ou **Smart** (en test) avec [Toque](https://github.com/Wuki60/MrCuisineVibeConnect) 0.10.0 ou plus récent
-  (Toque 0.13.0 pour tout ce qui précède : renommer le téléphone, Mealie, lecture seule).
+  (Toque 0.13.0 pour renommer le téléphone, Mealie et la lecture seule ; Toque 0.14.0 pour le
+  préchauffage de la vapeur et l'extinction totale).
   Sur le Smart, l'appli montre aussi ses programmes (Mixer, Sous-vide, Mijoter…).
 - Le téléphone et le robot sur le **même réseau Wi-Fi**. L'appli retrouve le robot toute seule, même
   quand son adresse change (le robot s'annonce sur le Wi-Fi, et le téléphone cherche aussi sur son réseau).
